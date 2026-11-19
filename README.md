@@ -4,9 +4,10 @@ A lightweight locale switcher for Filament panels. It adds a topbar language dro
 
 ## Requirements
 
-- PHP 8.1 or later
-- Laravel 10, 11, or 12
-- Filament 3
+- PHP 8.3 or later
+- Laravel 13
+- Filament 5
+
 
 ## Installation
 
@@ -16,7 +17,8 @@ composer require eii/filament-language-switch
 
 Laravel package discovery registers the service provider automatically.
 
-Register the plugin on each Filament panel:
+Register the plugin on each Filament panel. **Important:** Register the plugin *after* you configure panel middleware in your AdminPanelProvider—panel middleware are applied in the order you chain them, and placing the plugin first can prevent the locale middleware from being attached.
+
 
 ```php
 use Eii\FilamentLanguageSwitch\LanguageSwitchPlugin;
@@ -25,8 +27,13 @@ public function panel(Panel $panel): Panel
 {
     return $panel
         // ...
+        ->middleware([
+            // your middleware...
+        ])
+        // IMPORTANT: register the plugin after middleware so SetLocale attaches correctly
         ->plugin(LanguageSwitchPlugin::make());
 }
+
 ```
 
 ## Configuration
@@ -94,4 +101,5 @@ composer validate --strict
 composer dump-autoload --optimize
 ```
 
-Test in a Laravel application with Filament 3 and verify plugin registration, route registration, locale switching, RTL direction, and the vendor-published view and config.
+Test in a Laravel application with Filament 5 and verify plugin registration, route registration, locale switching, RTL direction, and the vendor-published view and config.
+
