@@ -1,5 +1,7 @@
 # Filament Language Switch
 
+![Filament Language Switch](docs/images/filament-language-switch.png)
+
 A lightweight **Filament v5 plugin** that adds a topbar language switcher to your panel.
 
 It persists the selected locale in **session + cookie**, applies it on each panel request, and supports **LTR / RTL** language directions.
@@ -10,9 +12,11 @@ It persists the selected locale in **session + cookie**, applies it on each pane
 - Works with Filament Panels (v5)
 - Locale persistence using session and cookie
 - Configurable default/fallback locales
-- Configurable locale metadata (`name`, `native`, `dir`, `flag`)
+- Configurable locale metadata (`name`, `native`, `dir`, `country`, `flag`)
+- Optional custom SVG folder via `flags_path`
+- Built-in starter SVG flags with fallback resolution
 - RTL-ready via locale direction config
-- Publishable config and views
+- Publishable config, views, and starter flags
 
 ## Requirements
 
@@ -64,22 +68,39 @@ return [
     'default' => env('APP_LOCALE', 'en'),
     'fallback' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // Toggle flags on/off (default: false)
+    'show_flags' => env('LOCALIZATION_SHOW_FLAGS', false),
+
+    // Optional path to your own SVG flag files (absolute or relative to base_path)
+    'flags_path' => env('LOCALIZATION_FLAGS_PATH', null),
+
     'locales' => [
         'en' => [
             'name' => 'English',
             'native' => 'English',
             'dir' => 'ltr',
-            'flag' => '🇺🇸',
+            'country' => 'US', // Optional: country name or code (e.g. 'US' or 'United States')
+            'flag' => null, // Optional: inline SVG string or filename in flags_path (e.g. 'us.svg')
         ],
         'ar' => [
             'name' => 'Arabic',
             'native' => 'العربية',
             'dir' => 'rtl',
-            'flag' => '🇸🇦',
+            'country' => 'SA',
+            'flag' => null,
         ],
     ],
 ];
 ```
+
+### Display Format Rules
+
+- If `show_flags` is `true`: `<flag> <locale> (<country>)` (or `<flag> <locale>` if country is blank).
+- If `show_flags` is `false`: `<locale> (<country>)` (or `<locale>` if country is blank).
+- Selected language is highlighted in Filament's **primary color** with a sleek **circular dot** indicator instead of a plain checkmark.
+- The developer can choose to provide a country code (e.g. `US`), a full country name (e.g. `United States`), or leave it blank.
+- The flag can be an inline `<svg>...</svg>` string, or a filename inside the `flags_path` directory (e.g. `'us.svg'`).
+- Resolution order: `locales.*.flag` (inline SVG or filename) → `flags_path/{country|locale}.svg` → built-in package flag views.
 
 If only one locale is configured, the dropdown is hidden automatically.
 
@@ -96,6 +117,28 @@ use Filament\View\PanelsRenderHook;
     LanguageSwitchPlugin::make()
         ->renderHook(PanelsRenderHook::TOPBAR_END)
 )
+```
+
+## Starter Flags (Built-in + Your Own)
+
+The package includes a small starter set under the internal `filament-language-switch::flags.*` views.
+
+To use your own full set, place SVG files in any folder (for example `resources/flags/filament-language-switch`) and set:
+
+```env
+LOCALIZATION_FLAGS_PATH=resources/flags/filament-language-switch
+```
+
+Or set directly in config (absolute or relative to `base_path()`):
+
+```php
+'flags_path' => 'resources/flags/filament-language-switch',
+```
+
+You can also publish the starter SVG files:
+
+```bash
+php artisan vendor:publish --tag=filament-language-switch-flags
 ```
 
 ## Publish and Customize View

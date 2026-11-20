@@ -23,6 +23,10 @@ class LanguageSwitchServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__ . '/../resources/views' => resource_path('views/vendor/filament-language-switch'),
             ], 'filament-language-switch-views');
+
+            $this->publishes([
+                __DIR__ . '/../resources/flags' => resource_path('flags/filament-language-switch'),
+            ], 'filament-language-switch-flags');
         }
     }
 

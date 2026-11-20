@@ -13,6 +13,10 @@ class LocalizationTest extends TestCase
         $this->assertArrayHasKey('en', $config['locales']);
         $this->assertArrayHasKey('es', $config['locales']);
         $this->assertArrayHasKey('default', $config);
+        $this->assertArrayHasKey('show_flags', $config);
+        $this->assertFalse($config['show_flags']);
+        $this->assertArrayHasKey('flags_path', $config);
+        $this->assertNull($config['flags_path']);
     }
 
     public function test_config_locales_have_required_display_data(): void
@@ -25,5 +29,13 @@ class LocalizationTest extends TestCase
             $this->assertArrayHasKey('native', $locale);
             $this->assertContains($locale['dir'] ?? 'ltr', ['ltr', 'rtl']);
         }
+    }
+
+    public function test_config_locales_can_define_optional_country_and_flag(): void
+    {
+        $config = require __DIR__ . '/../../config/localization.php';
+
+        $this->assertArrayHasKey('country', $config['locales']['en']);
+        $this->assertArrayHasKey('flag', $config['locales']['en']);
     }
 }

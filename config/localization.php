@@ -18,11 +18,47 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Show Flags
+    |--------------------------------------------------------------------------
+    |
+    | Whether to display flags in the language switcher. Defaults to false.
+    | When enabled, flags are resolved in this order:
+    | 1. The locale's 'flag' value (inline SVG string or filename in flags_path)
+    | 2. Auto-detect {country}.svg or {locale}.svg in flags_path
+    | 3. Built-in package flag views
+    |
+    */
+
+    'show_flags' => env('LOCALIZATION_SHOW_FLAGS', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Custom Flags Path
+    |--------------------------------------------------------------------------
+    |
+    | Optional directory path to your own SVG flag files.
+    | Can be absolute or relative to base_path() (e.g. 'resources/flags').
+    | Files should be named by country or locale code (e.g. us.svg, en.svg).
+    | If null, the package falls back to its built-in starter flags.
+    |
+    */
+
+    'flags_path' => env('LOCALIZATION_FLAGS_PATH', null),
+
+    /*
+    |--------------------------------------------------------------------------
     | Supported Locales
     |--------------------------------------------------------------------------
     |
     | List all supported languages for the application. You can add or remove
     | languages here as your business website expands.
+    |
+    | Each locale can define:
+    | - name: English display name
+    | - native: Native display name
+    | - dir: 'ltr' or 'rtl'
+    | - country: Optional country name or code, e.g. 'US' or 'United States'
+    | - flag: Optional inline SVG string or filename within flags_path (e.g. 'us.svg')
     |
     */
 
@@ -31,39 +67,49 @@ return [
             'name' => 'English',
             'native' => 'English',
             'dir' => 'ltr',
-            'flag' => '🇺🇸',
+            'country' => 'US',
+            'flag' => null,
         ],
         'es' => [
             'name' => 'Spanish',
             'native' => 'Español',
             'dir' => 'ltr',
-            'flag' => '🇪🇸',
+            'country' => 'ES',
+            'flag' => null,
         ],
         'fr' => [
             'name' => 'French',
             'native' => 'Français',
             'dir' => 'ltr',
-            'flag' => '🇫🇷',
+            'country' => 'FR',
+            'flag' => null,
         ],
         'de' => [
             'name' => 'German',
             'native' => 'Deutsch',
             'dir' => 'ltr',
-            'flag' => '🇩🇪',
+            'country' => 'DE',
+            'flag' => null,
         ],
         'ja' => [
             'name' => 'Japanese',
             'native' => '日本語',
             'dir' => 'ltr',
-            'flag' => '🇯🇵',
+            'country' => 'JP',
+            'flag' => null,
         ],
         'ar' => [
             'name' => 'Arabic',
             'native' => 'العربية',
             'dir' => 'rtl',
-            'flag' => '🇸🇦',
+            'country' => 'SA',
+            'flag' => null,
         ],
     ],
+
+
+
+
 
     /*
     |--------------------------------------------------------------------------
