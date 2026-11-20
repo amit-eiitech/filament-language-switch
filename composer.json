@@ -1,16 +1,20 @@
 {
   "$schema": "https://getcomposer.org/schema.json",
   "name": "eii/filament-language-switch",
-  "description": "Filament topbar language switcher plugin",
+  "description": "A topbar locale switcher plugin for Filament panels with session + cookie persistence and RTL support.",
   "type": "library",
   "license": "MIT",
   "keywords": [
     "laravel",
     "filament",
     "filament-plugin",
-    "locale",
-    "language",
-    "i18n"
+    "filament-v5",
+    "locale-switcher",
+    "language-switcher",
+    "localization",
+    "i18n",
+    "multilingual",
+    "rtl"
   ],
   "require": {
     "php": "^8.3",

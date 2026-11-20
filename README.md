@@ -1,13 +1,24 @@
 # Filament Language Switch
 
-A lightweight locale switcher for Filament panels. It adds a topbar language dropdown, stores the selected locale in the session and a cookie, and applies it to each panel request.
+A lightweight **Filament v5 plugin** that adds a topbar language switcher to your panel.
+
+It persists the selected locale in **session + cookie**, applies it on each panel request, and supports **LTR / RTL** language directions.
+
+## Features
+
+- Topbar dropdown switcher for supported locales
+- Works with Filament Panels (v5)
+- Locale persistence using session and cookie
+- Configurable default/fallback locales
+- Configurable locale metadata (`name`, `native`, `dir`, `flag`)
+- RTL-ready via locale direction config
+- Publishable config and views
 
 ## Requirements
 
-- PHP 8.3 or later
-- Laravel 13
-- Filament 5
-
+- PHP 8.3+
+- Laravel 13+
+- Filament 5+
 
 ## Installation
 
@@ -17,11 +28,15 @@ composer require eii/filament-language-switch
 
 Laravel package discovery registers the service provider automatically.
 
-Register the plugin on each Filament panel. **Important:** Register the plugin *after* you configure panel middleware in your AdminPanelProvider—panel middleware are applied in the order you chain them, and placing the plugin first can prevent the locale middleware from being attached.
+## Filament Panel Registration
 
+Register the plugin on each panel where you want the switcher to appear.
+
+> Important: register the plugin **after** panel middleware configuration.
 
 ```php
 use Eii\FilamentLanguageSwitch\LanguageSwitchPlugin;
+use Filament\Panel;
 
 public function panel(Panel $panel): Panel
 {
@@ -30,76 +45,86 @@ public function panel(Panel $panel): Panel
         ->middleware([
             // your middleware...
         ])
-        // IMPORTANT: register the plugin after middleware so SetLocale attaches correctly
         ->plugin(LanguageSwitchPlugin::make());
 }
-
 ```
 
 ## Configuration
 
-Publish the configuration:
+Publish config:
 
 ```bash
 php artisan vendor:publish --tag=filament-language-switch-config
 ```
 
-Edit `config/localization.php` to set the default locale and supported locales:
+Then edit `config/localization.php`:
 
 ```php
-'default' => env('APP_LOCALE', 'en'),
+return [
+    'default' => env('APP_LOCALE', 'en'),
+    'fallback' => env('APP_FALLBACK_LOCALE', 'en'),
 
-'locales' => [
-    'en' => [
-        'name' => 'English',
-        'native' => 'English',
-        'dir' => 'ltr',
-        'flag' => '🇺🇸',
+    'locales' => [
+        'en' => [
+            'name' => 'English',
+            'native' => 'English',
+            'dir' => 'ltr',
+            'flag' => '🇺🇸',
+        ],
+        'ar' => [
+            'name' => 'Arabic',
+            'native' => 'العربية',
+            'dir' => 'rtl',
+            'flag' => '🇸🇦',
+        ],
     ],
-    'es' => [
-        'name' => 'Spanish',
-        'native' => 'Español',
-        'dir' => 'ltr',
-        'flag' => '🇪🇸',
-    ],
-],
+];
 ```
 
-The dropdown is hidden when only one locale is configured.
+If only one locale is configured, the dropdown is hidden automatically.
 
-## Publishing Views
+## Customize Switcher Position (Render Hook)
+
+Default hook: `PanelsRenderHook::GLOBAL_SEARCH_AFTER`
+
+You can move it:
+
+```php
+use Filament\View\PanelsRenderHook;
+
+->plugin(
+    LanguageSwitchPlugin::make()
+        ->renderHook(PanelsRenderHook::TOPBAR_END)
+)
+```
+
+## Publish and Customize View
 
 ```bash
 php artisan vendor:publish --tag=filament-language-switch-views
 ```
 
-Published views are stored in `resources/views/vendor/filament-language-switch`.
+Published path:
 
-## Customizing the Render Hook
+`resources/views/vendor/filament-language-switch/locale-switcher.blade.php`
 
-By default, the switcher is rendered after the global search area. You can choose another Filament render hook:
+## How It Works
 
-```php
-->plugin(
-    LanguageSwitchPlugin::make()
-        ->renderHook(\Filament\View\PanelsRenderHook::TOPBAR_END)
-)
-```
+- The switcher calls `GET /locale/{locale}`
+- Locale is validated against `localization.locales`
+- Locale is stored in session and cookie
+- Middleware resolves locale in this order:
+  1. Session
+  2. Cookie
+  3. `localization.default`
+- `app()->setLocale(...)` and Carbon locale are applied per request
 
-## How Locale Selection Works
+## Security
 
-The switcher sends the selected locale to `GET /locale/{locale}`. The package validates it against `localization.locales`, stores it in the Laravel session, and sets a one-year cookie. The `SetLocale` middleware applies the session locale, then the cookie locale, and finally the configured default locale.
+Please review [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
 
-Add translation files for the application's supported languages in the usual Laravel `lang/<locale>/` directories.
+## License
 
-## Publishing
+MIT © Eii
 
-Before tagging a release:
-
-```bash
-composer validate --strict
-composer dump-autoload --optimize
-```
-
-Test in a Laravel application with Filament 5 and verify plugin registration, route registration, locale switching, RTL direction, and the vendor-published view and config.
 
