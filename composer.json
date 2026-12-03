@@ -4,6 +4,14 @@
   "description": "A topbar locale switcher plugin for Filament panels with session + cookie persistence and RTL support.",
   "type": "library",
   "license": "MIT",
+  "authors": [
+    {
+      "name": "Amit Haldar",
+      "email": "info@eiitechsolutions.com",
+      "homepage": "https://github.com/amit-eiitech",
+      "role": "Developer"
+    }
+  ],
   "keywords": [
     "laravel",
     "filament",
