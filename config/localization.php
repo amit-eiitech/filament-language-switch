@@ -47,6 +47,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Selected Locale Icon
+    |--------------------------------------------------------------------------
+    |
+    | Optional Filament icon name to show beside the selected locale.
+    | When null, the switcher displays its default circular dot.
+    |
+    */
+
+    'selected_icon' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | Supported Locales
     |--------------------------------------------------------------------------
     |

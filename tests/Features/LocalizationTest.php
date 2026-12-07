@@ -17,6 +17,8 @@ class LocalizationTest extends TestCase
         $this->assertFalse($config['show_flags']);
         $this->assertArrayHasKey('flags_path', $config);
         $this->assertNull($config['flags_path']);
+        $this->assertArrayHasKey('selected_icon', $config);
+        $this->assertNull($config['selected_icon']);
     }
 
     public function test_config_locales_have_required_display_data(): void

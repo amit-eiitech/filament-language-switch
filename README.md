@@ -2,6 +2,14 @@
 
 ![Filament Language Switch](docs/images/filament-language-switch.png)
 
+[![Latest Version](https://img.shields.io/packagist/v/eii/filament-language-switch?style=flat-square&color=blue)](https://packagist.org/packages/eii/filament-language-switch)
+[![Total Downloads](https://img.shields.io/packagist/dt/eii/filament-language-switch?style=flat-square&color=success)](https://packagist.org/packages/eii/filament-language-switch)
+[![License](https://img.shields.io/packagist/l/eii/filament-language-switch?style=flat-square)](https://packagist.org/packages/eii/filament-language-switch)
+![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![Laravel 13](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![Filament 5](https://img.shields.io/badge/Filament-5.x-FDAE4B?style=flat-square)
+[![GitHub Stars](https://img.shields.io/github/stars/amit-eiitech/filament-language-switch?style=flat-square)](https://github.com/amit-eiitech/filament-language-switch)
+
 A lightweight **Filament v5 plugin** that adds a topbar language switcher to your panel.
 
 It persists the selected locale in **session + cookie**, applies it on each panel request, and supports **LTR / RTL** language directions.
@@ -74,6 +82,9 @@ return [
     // Optional path to your own SVG flag files (absolute or relative to base_path)
     'flags_path' => env('LOCALIZATION_FLAGS_PATH', null),
 
+    // Optional Filament icon beside the selected locale (default: null, which shows a dot)
+    'selected_icon' => null, // e.g. 'heroicon-o-check'
+
     'locales' => [
         'en' => [
             'name' => 'English',
@@ -97,7 +108,7 @@ return [
 
 - If `show_flags` is `true`: `<flag> <locale> (<country>)` (or `<flag> <locale>` if country is blank).
 - If `show_flags` is `false`: `<locale> (<country>)` (or `<locale>` if country is blank).
-- Selected language is highlighted in Filament's **primary color** with a sleek **circular dot** indicator instead of a plain checkmark.
+- Selected language is highlighted in Filament's **primary color** with a circular dot by default. Set `selected_icon` to a Filament icon name (for example, `'heroicon-o-check'`) to use an icon instead.
 - The developer can choose to provide a country code (e.g. `US`), a full country name (e.g. `United States`), or leave it blank.
 - The flag can be an inline `<svg>...</svg>` string, or a filename inside the `flags_path` directory (e.g. `'us.svg'`).
 - Resolution order: `locales.*.flag` (inline SVG or filename) → `flags_path/{country|locale}.svg` → built-in package flag views.

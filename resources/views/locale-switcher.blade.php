@@ -2,15 +2,14 @@
     $locales = config('localization.locales', []);
     $showFlags = (bool) config('localization.show_flags', false);
     $flagsPath = config('localization.flags_path');
+    $selectedIcon = config('localization.selected_icon');
     $current = app()->getLocale();
     $currentConfig = $locales[$current] ?? ['name' => strtoupper($current), 'native' => strtoupper($current)];
     $currentLabel = $currentConfig['native'] ?? ($currentConfig['name'] ?? strtoupper($current));
 
     // Resolve flags_path: support both absolute and relative (to base_path) paths.
     if (is_string($flagsPath) && trim($flagsPath) !== '') {
-        $flagsPath = str_starts_with($flagsPath, DIRECTORY_SEPARATOR) || preg_match('#^[a-zA-Z]:[/\\\\]#', $flagsPath)
-            ? $flagsPath
-            : base_path(ltrim($flagsPath, '/\\'));
+        $flagsPath = str_starts_with($flagsPath, DIRECTORY_SEPARATOR) || preg_match('#^[a-zA-Z]:[/\\\\]#', $flagsPath) ? $flagsPath : base_path(ltrim($flagsPath, '/\\'));
     }
 
     $getFlagSvg = static function (array $data, string $code) use ($flagsPath): ?string {
@@ -102,7 +101,11 @@
                             </span>
                         </div>
                         @if ($isSelected)
-                            <span style="margin-inline-start: auto; width: 0.5rem; height: 0.5rem; flex-shrink: 0; border-radius: 9999px; background: #000;"></span>
+                            @if ($selectedIcon)
+                                <x-filament::icon :icon="$selectedIcon" style="margin-inline-start: auto; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--primary-500);" />
+                            @else
+                                <span style="margin-inline-start: auto; width: 0.5rem; height: 0.5rem; flex-shrink: 0; border-radius: 9999px; background: var(--primary-500)"></span>
+                            @endif
                         @endif
                     </div>
                 </x-filament::dropdown.list.item>
